@@ -1,0 +1,53 @@
+{
+  "name": "btrc",
+  "displayName": "btrc",
+  "description": "Errors, completion, documentation and formatting for the language btrc, from its own compiler.",
+  "version": "0.2.0",
+  "publisher": "btrc-dev",
+  "license": "MIT",
+  "icon": "icon.png",
+  "engines": { "vscode": "^1.100.0" },
+  "categories": ["Programming Languages"],
+  "main": "./extension.js",
+  "activationEvents": ["onLanguage:btrc"],
+  "capabilities": {
+    "virtualWorkspaces": false,
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "The colors work in every folder. The compiler starts only in a folder that you trust.",
+      "restrictedConfigurations": ["btrc.command"]
+    }
+  },
+  "contributes": {
+    "languages": [
+      { "id": "btrc", "aliases": ["btrc"], "extensions": [".btrc"], "configuration": "./language.json", "icon": { "light": "./icon.png", "dark": "./icon.png" } }
+    ],
+    "grammars": [
+      { "language": "btrc", "scopeName": "source.btrc", "path": "./grammar.json" }
+    ],
+    "breakpoints": [{ "language": "btrc" }],
+    "commands": [
+      { "command": "btrc.restart", "title": "Restart the Language Server", "category": "btrc" }
+    ],
+    "configuration": {
+      "title": "btrc",
+      "properties": {
+        "btrc.command": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": ["btrc-build", "lsp"],
+          "scope": "machine-overridable",
+          "markdownDescription": "The command that starts the language server: the program, then its arguments."
+        }
+      }
+    },
+    "configurationDefaults": {
+      "[btrc]": {
+        "editor.defaultFormatter": "btrc-dev.btrc",
+        "editor.formatOnSave": true,
+        "editor.insertSpaces": false,
+        "editor.tabSize": 4
+      }
+    }
+  }
+}
