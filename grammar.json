@@ -3,35 +3,27 @@
   "scopeName": "source.btrc",
   "patterns": [
     {
-      "include": "#comments"
-    },
-    {
-      "include": "#texts"
-    },
-    {
-      "include": "#annotations"
-    },
-    {
-      "include": "#numbers"
-    },
-    {
-      "include": "#constants"
-    },
-    {
-      "include": "#keywords"
-    },
-    {
-      "include": "#types"
-    },
-    {
-      "include": "#names"
-    },
-    {
-      "include": "#operators"
+      "include": "#code"
     }
   ],
   "repository": {
-    "comments": {
+    "code": {
+      "patterns": [
+        {
+          "begin": "\\{",
+          "end": "\\}",
+          "patterns": [
+            {
+              "include": "#code"
+            }
+          ]
+        },
+        {
+          "include": "#words"
+        }
+      ]
+    },
+    "words": {
       "patterns": [
         {
           "name": "comment.line.documentation.btrc",
@@ -40,6 +32,65 @@
         {
           "name": "comment.line.double-slash.btrc",
           "match": "//.*$"
+        },
+        {
+          "include": "#texts"
+        },
+        {
+          "name": "string.quoted.single.btrc",
+          "match": "'(?:[^'\\\\]|\\\\(?:[ntr0\"'\\\\\\{\\}]|u\\{[0-9A-Fa-f]{1,6}\\}))'"
+        },
+        {
+          "name": "constant.numeric.btrc",
+          "match": "\\b(?:0[xX][0-9A-Fa-f](?:_?[0-9A-Fa-f])*|0[bB][01](?:_?[01])*|0[oO][0-7](?:_?[0-7])*|(?:0|[1-9](?:_?\\d)*)(?:\\.\\d(?:_?\\d)*)?(?:[eE][+-]?\\d+)?)\\b"
+        },
+        {
+          "name": "storage.modifier.annotation.btrc",
+          "match": "@[A-Za-z_]\\w*"
+        },
+        {
+          "name": "constant.language.btrc",
+          "match": "\\b(?:true|false|null)\\b"
+        },
+        {
+          "name": "variable.language.btrc",
+          "match": "\\b(?:self|super)\\b"
+        },
+        {
+          "name": "storage.type.btrc",
+          "match": "\\b(?:class|struct|enum|interface|var|import)\\b"
+        },
+        {
+          "name": "storage.modifier.btrc",
+          "match": "\\b(?:public|private|static|const|abstract|override|extends|implements|operator)\\b"
+        },
+        {
+          "name": "keyword.control.btrc",
+          "match": "\\b(?:as|break|case|catch|continue|default|do|else|finally|for|if|in|return|switch|throw|try|while)\\b"
+        },
+        {
+          "name": "keyword.other.btrc",
+          "match": "\\b(?:get|set)\\b(?=\\s*(?:;|=>|\\{))"
+        },
+        {
+          "name": "storage.type.builtin.btrc",
+          "match": "\\b(?:ForeignFn|GPUCall|Sampler|bf16|bool|f16|f32|f64|i16|i32|i64|i8|rgba16float|rgba32float|rgba8unorm|u16|u32|u64|u8|void|string)\\b"
+        },
+        {
+          "name": "constant.other.caps.btrc",
+          "match": "\\b[A-Z][A-Z0-9_]{2,}\\b"
+        },
+        {
+          "name": "entity.name.type.btrc",
+          "match": "\\b[A-Z]\\w*\\b"
+        },
+        {
+          "name": "entity.name.function.btrc",
+          "match": "\\b[A-Za-z_]\\w*(?=\\s*\\()"
+        },
+        {
+          "name": "keyword.operator.btrc",
+          "match": "[-+*/%=<>!&|^~?:]+"
         }
       ]
     },
@@ -49,34 +100,28 @@
           "name": "string.interpolated.btrc",
           "begin": "\\bf\"",
           "end": "\"|$",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.btrc"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.btrc"
+            }
+          },
           "patterns": [
             {
-              "include": "#escapes"
-            },
-            {
               "name": "constant.character.escape.btrc",
-              "match": "\\{\\{|\\}\\}"
+              "match": "\\\\(?:[ntr0\"'\\\\\\{\\}]|u\\{[0-9A-Fa-f]{1,6}\\})"
             },
             {
-              "name": "meta.embedded.expression.btrc",
+              "name": "meta.interpolation.btrc",
               "begin": "\\{",
               "end": "\\}",
-              "beginCaptures": {
-                "0": {
-                  "name": "punctuation.section.embedded.begin.btrc"
-                }
-              },
-              "endCaptures": {
-                "0": {
-                  "name": "punctuation.section.embedded.end.btrc"
-                }
-              },
               "patterns": [
                 {
-                  "include": "#braces"
-                },
-                {
-                  "include": "$self"
+                  "include": "#code"
                 }
               ]
             }
@@ -86,83 +131,24 @@
           "name": "string.quoted.double.btrc",
           "begin": "\"",
           "end": "\"|$",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.btrc"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.btrc"
+            }
+          },
           "patterns": [
             {
-              "include": "#escapes"
-            }
-          ]
-        },
-        {
-          "name": "string.quoted.single.btrc",
-          "begin": "'",
-          "end": "'|$",
-          "patterns": [
-            {
-              "include": "#escapes"
+              "name": "constant.character.escape.btrc",
+              "match": "\\\\(?:[ntr0\"'\\\\\\{\\}]|u\\{[0-9A-Fa-f]{1,6}\\})"
             }
           ]
         }
       ]
-    },
-    "braces": {
-      "begin": "\\{",
-      "end": "\\}",
-      "patterns": [
-        {
-          "include": "#braces"
-        },
-        {
-          "include": "$self"
-        }
-      ]
-    },
-    "escapes": {
-      "name": "constant.character.escape.btrc",
-      "match": "\\\\(?:u\\{[0-9A-Fa-f]{1,6}\\}|.)"
-    },
-    "annotations": {
-      "name": "storage.type.annotation.btrc",
-      "match": "@[A-Za-z_]\\w*"
-    },
-    "numbers": {
-      "name": "constant.numeric.btrc",
-      "match": "\\b(?:0[xX][0-9A-Fa-f]+|0[bB][01]+|0[oO][0-7]+|\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?)\\b"
-    },
-    "constants": {
-      "name": "constant.language.btrc",
-      "match": "\\b(?:true|false|null)\\b"
-    },
-    "keywords": {
-      "name": "keyword.control.btrc",
-      "match": "\\b(?:abstract|as|break|case|catch|class|const|continue|default|do|else|enum|extends|finally|for|if|implements|import|in|interface|operator|override|private|public|return|static|struct|super|switch|throw|try|var|while)\\b"
-    },
-    "types": {
-      "name": "storage.type.btrc",
-      "match": "\\b(?:bf16|bool|f16|f32|f64|i16|i32|i64|i8|string|u16|u32|u64|u8|void)\\b"
-    },
-    "names": {
-      "patterns": [
-        {
-          "name": "variable.language.btrc",
-          "match": "\\bself\\b"
-        },
-        {
-          "name": "variable.other.constant.btrc",
-          "match": "\\b[A-Z][A-Z0-9]*_[A-Z0-9_]*\\b"
-        },
-        {
-          "name": "entity.name.type.btrc",
-          "match": "\\b[A-Z]\\w*\\b"
-        },
-        {
-          "name": "entity.name.function.btrc",
-          "match": "\\b[a-z_]\\w*(?=\\()"
-        }
-      ]
-    },
-    "operators": {
-      "name": "keyword.operator.btrc",
-      "match": "=>|[-+*/%=<>!&|^~?]+"
     }
   }
 }

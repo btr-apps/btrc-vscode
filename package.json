@@ -1,52 +1,150 @@
 {
   "name": "btrc",
   "displayName": "btrc",
-  "description": "Errors, completion, documentation and formatting for the language btrc, from its own compiler.",
+  "description": "Errors, completion, tests, live reload and a debugger for btrc",
   "version": "0.2.0",
   "publisher": "btrc-dev",
   "license": "MIT",
   "icon": "icon.png",
-  "engines": { "vscode": "^1.100.0" },
-  "categories": ["Programming Languages"],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Debuggers",
+    "Testing",
+    "Formatters"
+  ],
   "main": "./extension.js",
-  "activationEvents": ["onLanguage:btrc"],
+  "activationEvents": [
+    "onLanguage:btrc",
+    "onDebugResolve:btrc"
+  ],
   "capabilities": {
-    "virtualWorkspaces": false,
     "untrustedWorkspaces": {
-      "supported": "limited",
-      "description": "The colors work in every folder. The compiler starts only in a folder that you trust.",
-      "restrictedConfigurations": ["btrc.command"]
-    }
+      "supported": false,
+      "description": "The server runs programs of the folder."
+    },
+    "virtualWorkspaces": false
   },
   "contributes": {
     "languages": [
-      { "id": "btrc", "aliases": ["btrc"], "extensions": [".btrc"], "configuration": "./language.json", "icon": { "light": "./icon.png", "dark": "./icon.png" } }
+      {
+        "id": "btrc",
+        "aliases": [
+          "btrc"
+        ],
+        "extensions": [
+          ".btrc",
+          ".btrd"
+        ],
+        "icon": {
+          "light": "./icon.png",
+          "dark": "./icon.png"
+        },
+        "configuration": "./language.json"
+      }
     ],
     "grammars": [
-      { "language": "btrc", "scopeName": "source.btrc", "path": "./grammar.json" }
-    ],
-    "breakpoints": [{ "language": "btrc" }],
-    "commands": [
-      { "command": "btrc.restart", "title": "Restart the Language Server", "category": "btrc" }
-    ],
-    "configuration": {
-      "title": "btrc",
-      "properties": {
-        "btrc.command": {
-          "type": "array",
-          "items": { "type": "string" },
-          "default": ["btrc-build", "lsp"],
-          "scope": "machine-overridable",
-          "markdownDescription": "The command that starts the language server: the program, then its arguments."
-        }
+      {
+        "language": "btrc",
+        "scopeName": "source.btrc",
+        "path": "./grammar.json"
       }
-    },
+    ],
+    "commands": [
+      {
+        "command": "btrc.live",
+        "title": "Run and Reload on Save",
+        "category": "btrc"
+      },
+      {
+        "command": "btrc.stopLive",
+        "title": "Stop the Running Program",
+        "category": "btrc"
+      }
+    ],
+    "breakpoints": [
+      {
+        "language": "btrc"
+      }
+    ],
+    "debuggers": [
+      {
+        "type": "btrc",
+        "label": "btrc",
+        "languages": [
+          "btrc"
+        ],
+        "configurationAttributes": {
+          "launch": {
+            "required": [
+              "package"
+            ],
+            "properties": {
+              "package": {
+                "type": "string",
+                "default": "${workspaceFolder}",
+                "description": "The folder of the package to run"
+              },
+              "args": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "default": [],
+                "description": "The program's arguments"
+              },
+              "cwd": {
+                "type": "string",
+                "default": "${workspaceFolder}",
+                "description": "The folder that the program starts in"
+              },
+              "stopOnEntry": {
+                "type": "boolean",
+                "default": false,
+                "description": "Stops before the first line of the program"
+              }
+            }
+          }
+        },
+        "initialConfigurations": [
+          {
+            "type": "btrc",
+            "request": "launch",
+            "name": "Debug this package",
+            "package": "${workspaceFolder}"
+          }
+        ]
+      }
+    ],
     "configurationDefaults": {
       "[btrc]": {
+        "editor.semanticHighlighting.enabled": true,
         "editor.defaultFormatter": "btrc-dev.btrc",
         "editor.formatOnSave": true,
         "editor.insertSpaces": false,
         "editor.tabSize": 4
+      }
+    },
+    "configuration": {
+      "title": "btrc",
+      "properties": {
+        "btrc.path": {
+          "type": "string",
+          "default": "btrc-build",
+          "description": "The path of btrc-build, which has the server and the debugger"
+        },
+        "btrc.trace.server": {
+          "type": "string",
+          "enum": [
+            "off",
+            "messages",
+            "verbose"
+          ],
+          "default": "off",
+          "description": "Shows the messages of the server and how long each answer took"
+        }
       }
     }
   }

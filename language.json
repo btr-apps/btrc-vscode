@@ -1,21 +1,92 @@
 {
-  "comments": { "lineComment": "//" },
-  "brackets": [["{", "}"], ["[", "]"], ["(", ")"]],
-  "autoClosingPairs": [
-    { "open": "{", "close": "}" },
-    { "open": "[", "close": "]" },
-    { "open": "(", "close": ")" },
-    { "open": "\"", "close": "\"", "notIn": ["string", "comment"] },
-    { "open": "'", "close": "'", "notIn": ["string", "comment"] }
+  "comments": {
+    "lineComment": "//"
+  },
+  "brackets": [
+    [
+      "{",
+      "}"
+    ],
+    [
+      "[",
+      "]"
+    ],
+    [
+      "(",
+      ")"
+    ]
   ],
-  "surroundingPairs": [["{", "}"], ["[", "]"], ["(", ")"], ["<", ">"], ["\"", "\""], ["'", "'"]],
-  "wordPattern": "[A-Za-z_][A-Za-z0-9_]*|\\d[\\w.]*",
+  "autoClosingPairs": [
+    [
+      "{",
+      "}"
+    ],
+    [
+      "[",
+      "]"
+    ],
+    [
+      "(",
+      ")"
+    ],
+    {
+      "open": "\"",
+      "close": "\"",
+      "notIn": [
+        "string",
+        "comment"
+      ]
+    },
+    {
+      "open": "'",
+      "close": "'",
+      "notIn": [
+        "string",
+        "comment"
+      ]
+    }
+  ],
+  "surroundingPairs": [
+    [
+      "{",
+      "}"
+    ],
+    [
+      "[",
+      "]"
+    ],
+    [
+      "(",
+      ")"
+    ],
+    [
+      "\"",
+      "\""
+    ],
+    [
+      "'",
+      "'"
+    ]
+  ],
   "indentationRules": {
-    "increaseIndentPattern": "^(?!\\s*//).*[{(\\[]\\s*$",
+    "increaseIndentPattern": "^(?!\\s*//).*[{(\\[][^})\\]\"']*$",
     "decreaseIndentPattern": "^\\s*[})\\]]"
   },
   "onEnterRules": [
-    { "beforeText": "^\\s*///.*\\S.*$", "action": { "indent": "none", "appendText": "/// " } },
-    { "beforeText": "^\\s*//!.*\\S.*$", "action": { "indent": "none", "appendText": "//! " } }
-  ]
+    {
+      "beforeText": "^\\s*///.*$",
+      "action": {
+        "indent": "none",
+        "appendText": "/// "
+      }
+    },
+    {
+      "beforeText": "^\\s*//!.*$",
+      "action": {
+        "indent": "none",
+        "appendText": "//! "
+      }
+    }
+  ],
+  "wordPattern": "[A-Za-z_]\\w*"
 }
