@@ -798,9 +798,13 @@ test("grammar, manifest, and language rules", () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
   assert.deepStrictEqual(pkg.contributes.languages[0].extensions, [".btrc", ".btrd"]);
   assert.strictEqual(pkg.contributes.configuration.properties["btrc.path"].default, "btrc-build");
+  assert.strictEqual(pkg.contributes.configuration.properties["btrc.path"].scope, "machine-overridable");
   assert.strictEqual(pkg.contributes.configuration.properties["btrc.trace.server"].default, "off");
+  assert.strictEqual(pkg.capabilities.untrustedWorkspaces.supported, "limited");
+  assert.deepStrictEqual(pkg.capabilities.untrustedWorkspaces.restrictedConfigurations, ["btrc.path"]);
   assert.strictEqual(pkg.contributes.debuggers[0].type, "btrc");
-  assert.deepStrictEqual(pkg.contributes.commands.map((c) => c.command), ["btrc.live", "btrc.stopLive"]);
+  assert.strictEqual(pkg.contributes.debuggers[0].configurationAttributes.launch.properties.env.type, "object");
+  assert.deepStrictEqual(pkg.contributes.commands.map((c) => c.command), ["btrc.live", "btrc.stopLive", "btrc.restart"]);
 
   const rules = JSON.parse(fs.readFileSync(path.join(root, "language.json"), "utf8"));
   assert.strictEqual(rules.comments.lineComment, "//");

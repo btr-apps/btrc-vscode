@@ -22,7 +22,10 @@
   ],
   "capabilities": {
     "untrustedWorkspaces": {
-      "supported": false,
+      "supported": "limited",
+      "restrictedConfigurations": [
+        "btrc.path"
+      ],
       "description": "The server runs programs of the folder."
     },
     "virtualWorkspaces": false
@@ -62,6 +65,11 @@
         "command": "btrc.stopLive",
         "title": "Stop the Running Program",
         "category": "btrc"
+      },
+      {
+        "command": "btrc.restart",
+        "title": "Restart the Language Server",
+        "category": "btrc"
       }
     ],
     "breakpoints": [
@@ -100,6 +108,14 @@
                 "default": "${workspaceFolder}",
                 "description": "The folder that the program starts in"
               },
+              "env": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "default": {},
+                "description": "Environment variables for the program"
+              },
               "stopOnEntry": {
                 "type": "boolean",
                 "default": false,
@@ -133,6 +149,7 @@
         "btrc.path": {
           "type": "string",
           "default": "btrc-build",
+          "scope": "machine-overridable",
           "description": "The path of btrc-build, which has the server and the debugger"
         },
         "btrc.trace.server": {
